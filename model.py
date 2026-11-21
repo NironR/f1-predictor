@@ -9,7 +9,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.inspection import permutation_importance
 
@@ -60,7 +59,7 @@ def features(df):
     df["out_of_position"] = df.grid - df.groupby(race).team_pace.rank()
 
     # Track overtaking difficulty: grid-vs-finish correlation at this circuit in earlier races.
-    rc = (df.groupby(race + ["circuit"]).apply(lambda g: spearmanr(g.grid, g.position)[0],
+    rc = (df.groupby(race + ["circuit"]).apply(lambda g: g.grid.corr(g.position, method="spearman"),
                                               include_groups=False)
           .rename("corr").reset_index())
     rc["track_order_corr"] = rc.groupby("circuit")["corr"].transform(lambda s: s.shift(1).expanding().mean())
@@ -83,7 +82,7 @@ def score(df, col):
     out = []
     for _, g in df.groupby("race_id"):
         top = set(g.nsmallest(3, "position").driver)
-        out.append({"spearman": spearmanr(g[col], g.position)[0],
+        out.append({"spearman": g[col].corr(g.position, method="spearman"),
                     "mae": (g[col] - g.position).abs().mean(),
                     "winner": g.loc[g[col].idxmin(), "position"] == 1,
                     "podium": len(top & set(g.nsmallest(3, col).driver)) / 3})

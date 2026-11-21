@@ -10,30 +10,6 @@ export const key = (r) => `${r.season}-${r.round}`;
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const COMP = { SOFT: "Soft", MEDIUM: "Medium", HARD: "Hard" };
 
-function ranks(values) {  // average ranks, ties shared
-  const order = values.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
-  const out = new Array(values.length);
-  for (let i = 0; i < order.length;) {
-    let j = i;
-    while (j + 1 < order.length && order[j + 1][0] === order[i][0]) j++;
-    for (let k = i; k <= j; k++) out[order[k][1]] = (i + j) / 2 + 1;
-    i = j + 1;
-  }
-  return out;
-}
-function spearman(a, b) {
-  const ra = ranks(a), rb = ranks(b), n = a.length;
-  const ma = ra.reduce((s, v) => s + v, 0) / n, mb = rb.reduce((s, v) => s + v, 0) / n;
-  let num = 0, da = 0, db = 0;
-  for (let i = 0; i < n; i++) { num += (ra[i] - ma) * (rb[i] - mb); da += (ra[i] - ma) ** 2; db += (rb[i] - mb) ** 2; }
-  return num / Math.sqrt(da * db);
-}
-export function scores(race) {
-  const f = race.finish;
-  return { model: spearman(f.map((d) => d.pred), f.map((d) => d.actual)),
-           grid: spearman(f.map((d) => d.grid), f.map((d) => d.actual)) };
-}
-
 // ---- hero window ----
 export function heroRecent(D, race) {
   const recent = D.races.filter((r) => r.season === race.season && r.round <= race.round).slice(-4).reverse();
@@ -60,7 +36,7 @@ export function seasons(D, season, phone = false) {
 }
 export function rows(D, season, selected) {
   return D.races.filter((r) => r.season === season).slice().reverse().map((r) => {
-    const s = scores(r), gap = s.model - s.grid;
+    const s = r.scores, gap = s.model - s.grid;
     const [label, cls] = gap > 0.02 ? ["Beat the grid", " is-done"] : gap < -0.02 ? ["Behind the grid", " is-you"] : ["Level", ""];
     return `<li class="ui-win__row" data-row data-key="${key(r)}" role="button" tabindex="0" aria-pressed="${key(r) === selected}">`
       + `<span class="ui-avatar" data-tone="${(r.round % 5) + 1}">${r.round}</span>`
@@ -73,7 +49,7 @@ export function rows(D, season, selected) {
 
 // ---- the open race: grid, prediction and result for every driver ----
 export function open(race) {
-  const s = scores(race), f = race.finish, n = Math.max(20, ...f.map((d) => Math.max(d.pred, d.actual, Math.min(d.grid, 22))));
+  const s = race.scores, f = race.finish, n = Math.max(20, ...f.map((d) => Math.max(d.pred, d.actual, Math.min(d.grid, 22))));
   const x = (p) => `${((Math.min(p, n) - 1) / (n - 1)) * 100}%`;
   const head = `<div class="rp-head"><b>${esc(race.name)} ${race.season}</b><span>${esc(race.circuit.replace(/_/g, " "))} · ${race.laps} laps</span></div>`;
   const sum = `<div class="rp-open__sum"><span>Rank correlation <b class="rp-mono">${s.model.toFixed(2)}</b> model, <b class="rp-mono">${s.grid.toFixed(2)}</b> grid</span>`

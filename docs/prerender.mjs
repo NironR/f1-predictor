@@ -18,8 +18,7 @@ for (const [name, content] of Object.entries(slots)) {
   if (!re.test(html)) { missing.push(name); continue; }
   html = html.replace(re, (_, a, b) => a + content + b);
 }
-html = html.replace(/(data-rp="hero-label"[^>]*?aria-label=")[^"]*(")|(aria-label=")[^"]*("[^>]*?data-rp="hero-label")/,
-  (m, a, b, c, d) => (a ? a + `The latest race: ${latest.name} ${latest.season}, predicted order beside the result` + b
-                        : c + `The latest race: ${latest.name} ${latest.season}, predicted order beside the result` + d));
+html = html.replace(/(aria-label=")[^"]*("[^>]*?data-rp="hero-label")/,
+  `$1The latest race: ${latest.name} ${latest.season}, predicted order beside the result$2`);
 writeFileSync(file, html);
 console.log(`prerendered ${latest.name} ${latest.season}${missing.length ? `; no marker for: ${missing.join(", ")}` : ""}`);

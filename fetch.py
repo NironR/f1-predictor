@@ -8,8 +8,11 @@ import json, subprocess, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
 import pandas as pd
-import requests
 
 RAW = Path("data/raw")
 RAW.mkdir(parents=True, exist_ok=True)
@@ -35,8 +38,11 @@ def get(url, params, cache, pause=0.3, max_age=None):
         return json.loads(path.read_text())
     for attempt in range(8):
         try:
-            r = requests.get(url, params=params, timeout=30)
-        except requests.RequestException:  # timeouts, dropped connections: usually transient
+            with urlopen(Request(f"{url}?{urlencode(params)}", headers={"User-Agent": "f1-predictor"}), timeout=30) as r:
+                status, text = r.status, r.read().decode()
+        except HTTPError as e:
+            status, text = e.code, ""
+        except OSError:  # timeouts, dropped connections: usually transient
             if attempt < 7:
                 time.sleep(5 * (attempt + 1))
                 continue
@@ -44,19 +50,20 @@ def get(url, params, cache, pause=0.3, max_age=None):
                 print(f"warning: using cached {cache}, refresh failed")
                 return json.loads(path.read_text())
             raise
-        if r.status_code == 429:  # Jolpica: 4 req/s, 500 req/hour
+        if status == 429:  # Jolpica: 4 req/s, 500 req/hour
             time.sleep(60 * (attempt + 1))
             continue
-        if r.status_code >= 500 and attempt < 7:  # server hiccup
+        if status >= 500 and attempt < 7:  # server hiccup
             time.sleep(5 * (attempt + 1))
             continue
-        if r.status_code == 404:  # OpenF1: session has no messages
+        if status == 404:  # OpenF1: session has no messages
             path.write_text("[]")
             return []
-        r.raise_for_status()
+        if status >= 400:
+            raise RuntimeError(f"HTTP {status}: {url}")
         time.sleep(pause)
-        path.write_text(r.text)
-        return r.json()
+        path.write_text(text)
+        return json.loads(text)
     raise RuntimeError(f"rate limited: {url}")
 
 

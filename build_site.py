@@ -10,12 +10,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from model import TEST_SEASONS
 from tyres import DRY, history
 
-SEASONS = range(2021, 2027)
-TEAM_NAMES = {"racing_bulls": "Racing Bulls", "sauber": "Sauber / Audi", "aston_martin": "Aston Martin",
-              "alpine": "Alpine", "haas": "Haas", "red_bull": "Red Bull", "mercedes": "Mercedes",
-              "ferrari": "Ferrari", "mclaren": "McLaren", "williams": "Williams", "cadillac": "Cadillac"}
+TEAM_NAMES = {"mclaren": "McLaren", "sauber": "Sauber / Audi"}  # the rest: racing_bulls -> Racing Bulls
 
 
 def drivers():
@@ -46,7 +44,7 @@ def main():
     pre = {c: history(deg, f"deg_{c}").set_index(["season", "round"]).circuit_prior for c in DRY}
 
     out = []
-    for (s, r), g in races[races.season.isin(SEASONS)].groupby(["season", "round"]):
+    for (s, r), g in races[races.season.isin(TEST_SEASONS)].groupby(["season", "round"]):
         race = {"season": int(s), "round": int(r), "name": g.race.iat[0], "circuit": g.circuit.iat[0],
                 "laps": int(g.laps.max()), "date": str(g.date.iat[0])}
         p = pred[(pred.season == s) & (pred["round"] == r)]
@@ -56,6 +54,7 @@ def main():
                            "actual": int(x.position),
                            "finished": str(x.status) in ("Finished", "Lapped") or str(x.status).startswith("+")}
                           for x in p.sort_values("position").itertuples()]
+        race["scores"] = {k: rnd(p[c].corr(p.position, method="spearman"), 6) for k, c in (("model", "pred_rank"), ("grid", "grid"))}
         h = sc[(sc.season == s) & (sc["round"] == r)].sort_values("lap")
         src = "openf1" if s >= 2023 else "laps"
         per = periods[(periods.season == s) & (periods["round"] == r) & (periods.source == src)]
@@ -69,7 +68,7 @@ def main():
                                  "pre": rnd(pre[c].get((s, r)), 4), "laps": int(d[f"n_{c}"])}
                              for c in DRY if pd.notna(d[f"deg_{c}"])}
             tw = team[(team.season == s) & (team["round"] == r)].sort_values("tw")
-            race["teams"] = [{"team": TEAM_NAMES.get(x.team, x.team), "tw": rnd(x.tw, 4), "pred": rnd(x.pred, 4)}
+            race["teams"] = [{"team": TEAM_NAMES.get(x.team, x.team.replace("_", " ").title()), "tw": rnd(x.tw, 4), "pred": rnd(x.pred, 4)}
                              for x in tw.itertuples()]
         st = strat[(strat.season == s) & (strat["round"] == r)]
         if len(st):

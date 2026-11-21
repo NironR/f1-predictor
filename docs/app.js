@@ -20,8 +20,6 @@ function pickSeason(season) {
 
 if (D) {
   fill(pageSlots(D));
-  document.querySelector('[data-rp="hero-label"]')
-    ?.setAttribute("aria-label", `The latest race: ${D.races.at(-1).name} ${D.races.at(-1).season}, predicted order beside the result`);
   pick(D.races.at(-1));
 
   for (const name of ["seasons", "seasons-phone"]) {

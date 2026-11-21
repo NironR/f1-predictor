@@ -95,32 +95,27 @@ def test_cached_file_rebuilds_when_its_source_changes():
 
 def test_fetch_retries_transient_network_errors():
     """A timeout or 5xx mid-download is retried, not fatal (the first CI run died on one)."""
+    import io
     import fetch
-    import requests
 
-    class Resp:
-        def __init__(self, code):
-            self.status_code, self.text = code, '{"ok": 1}'
-        def json(self):
-            return {"ok": 1}
-        def raise_for_status(self):
-            pass
+    class Resp(io.BytesIO):
+        status = 200
 
-    replies = [requests.Timeout(), Resp(503), Resp(200)]
+    replies = [TimeoutError(), fetch.HTTPError("u", 503, "", {}, None), Resp(b'{"ok": 1}')]
     def fake_get(*args, **kwargs):
         r = replies.pop(0)
         if isinstance(r, Exception):
             raise r
         return r
 
-    real_get, real_sleep = fetch.requests.get, fetch.time.sleep
+    real_get, real_sleep = fetch.urlopen, fetch.time.sleep
     cache = fetch.RAW / "test_retry.json"
-    fetch.requests.get, fetch.time.sleep = fake_get, lambda s: None
+    fetch.urlopen, fetch.time.sleep = fake_get, lambda s: None
     try:
         assert fetch.get("https://example.invalid", {}, cache.name) == {"ok": 1}
         assert not replies  # timeout and 503 both retried
     finally:
-        fetch.requests.get, fetch.time.sleep = real_get, real_sleep
+        fetch.urlopen, fetch.time.sleep = real_get, real_sleep
         cache.unlink(missing_ok=True)
 
 
