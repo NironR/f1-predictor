@@ -2717,3 +2717,25 @@ season,round,race,driver,team,grid,pred_rank,position,status,beat_prediction_by
 2026,20,Brazilian Grand Prix,rafael_camara,haas,11,12,20,Lapped,-8
 2026,20,Brazilian Grand Prix,stroll,aston_martin,16,20,21,Retired,-1
 2026,20,Brazilian Grand Prix,bottas,cadillac,17,21,22,Did not start,-1
+2026,21,Las Vegas Grand Prix,max_verstappen,red_bull,1,1,1,Finished,0
+2026,21,Las Vegas Grand Prix,norris,mclaren,3,2,2,Finished,0
+2026,21,Las Vegas Grand Prix,piastri,mclaren,17,8,3,Finished,5
+2026,21,Las Vegas Grand Prix,antonelli,mercedes,6,4,4,Finished,0
+2026,21,Las Vegas Grand Prix,gasly,alpine,8,11,5,Finished,6
+2026,21,Las Vegas Grand Prix,colapinto,alpine,9,12,6,Finished,6
+2026,21,Las Vegas Grand Prix,hamilton,ferrari,11,7,7,Finished,0
+2026,21,Las Vegas Grand Prix,sainz,williams,20,21,8,Finished,13
+2026,21,Las Vegas Grand Prix,russell,mercedes,2,5,9,Finished,-4
+2026,21,Las Vegas Grand Prix,leclerc,ferrari,10,6,10,Finished,-4
+2026,21,Las Vegas Grand Prix,hulkenberg,audi,12,13,11,Finished,2
+2026,21,Las Vegas Grand Prix,bortoleto,audi,13,14,12,Finished,2
+2026,21,Las Vegas Grand Prix,bearman,haas,22,22,13,Finished,9
+2026,21,Las Vegas Grand Prix,lawson,rb,7,10,14,Finished,-4
+2026,21,Las Vegas Grand Prix,hadjar,red_bull,4,3,15,Finished,-12
+2026,21,Las Vegas Grand Prix,rafael_camara,haas,15,15,16,Finished,-1
+2026,21,Las Vegas Grand Prix,stroll,aston_martin,21,19,17,Finished,2
+2026,21,Las Vegas Grand Prix,bottas,cadillac,19,20,18,Finished,2
+2026,21,Las Vegas Grand Prix,alonso,aston_martin,18,17,19,Retired,-2
+2026,21,Las Vegas Grand Prix,arvid_lindblad,rb,5,9,20,Retired,-11
+2026,21,Las Vegas Grand Prix,perez,cadillac,16,16,21,Retired,-5
+2026,21,Las Vegas Grand Prix,albon,williams,14,18,22,Did not start,-4
