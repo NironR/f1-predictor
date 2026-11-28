@@ -10,20 +10,6 @@ export const key = (r) => `${r.season}-${r.round}`;
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const COMP = { SOFT: "Soft", MEDIUM: "Medium", HARD: "Hard" };
 
-// ---- hero window ----
-export function heroRecent(D, race) {
-  const recent = D.races.filter((r) => r.season === race.season && r.round <= race.round).slice(-4).reverse();
-  return recent.map((r) => `<p${r === race ? ' class="is-on"' : ""}>${esc(short(r.name))}<small>Round ${r.round} · ${day(r.date)}</small></p>`).join("");
-}
-export function heroTop(race) {
-  const head = `<div class="rp-top__row rp-top__row--head"><span>Pos</span><span>Driver</span><span>Grid</span><span>Predicted</span><span>Beat by</span></div>`;
-  return head + race.finish.slice(0, 8).map((d) => {
-    const g = d.pred - d.actual;
-    const bar = `<svg viewBox="0 0 24 6" aria-hidden="true"><rect x="${g < 0 ? 12 - Math.min(12, -g * 3) : 12}" y="0" width="${Math.max(1, Math.min(12, Math.abs(g) * 3))}" height="6" rx="1" fill="currentColor"/></svg>`;
-    return `<div class="rp-top__row rp-mono"><span>${d.actual}</span><span>${esc(d.name)}</span><span>${d.grid > 20 ? "Pits" : d.grid}</span><span>${d.pred}</span><span class="rp-gain ${g >= 0 ? "rp-up" : "rp-down"}${g >= 3 ? " rp-mark" : ""}">${signed(g)}${bar}</span></div>`;
-  }).join("");
-}
-
 // ---- the race list ----
 export function seasons(D, season, phone = false) {
   const all = [...new Set(D.races.map((r) => r.season))].reverse();
@@ -127,7 +113,6 @@ export function fragPits(race) {
 export function metrics(D) {
   const s = D.summary, f2 = (v) => v.toFixed(2), f3 = (v) => v.toFixed(3);
   return {
-    "pill": `${s.finish.races} races scored`,
     "m-auc": f2(s.sc_lap.auc), "m-pit": pct(s.assistant.pit_within_3),
     "laps": (s.data?.laps ?? 0).toLocaleString("en-GB"),
     "r-finish": `${f3(s.finish.model_spearman)}<small>${s.finish.races} races, 2021 on</small>`,
@@ -143,11 +128,8 @@ export function metrics(D) {
   };
 }
 
-// The hero (always the latest race) and the headline figures, by data-rp slot.
-export function pageSlots(D) {
-  const latest = D.races.at(-1);
-  return { "hero-race": `${esc(latest.name)} ${latest.season}`, "hero-recent": heroRecent(D, latest), "hero-top": heroTop(latest), ...metrics(D) };
-}
+// The headline figures, by data-rp slot.
+export const pageSlots = (D) => metrics(D);
 
 // Everything that follows the picked race, by data-rp slot.
 export function raceSlots(D, race) {
