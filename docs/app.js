@@ -1,6 +1,30 @@
 // The race explorer: picking a season or a race redraws the open race and the four model cards.
 import { key, pageSlots, raceSlots } from "./render.js";
 
+// The hero loop: the poster paints first; the sources attach once the page has loaded, never under reduced
+// motion or Save-Data. It fades in once it plays, and pauses off screen or when the visitor pauses it.
+const video = document.querySelector("[data-hero-video]");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+if (video && !still) {
+  const pause = document.querySelector("[data-hero-pause]");
+  let paused = false, onScreen = true;
+  const sync = () => (onScreen && !paused ? video.play().catch(() => {}) : video.pause());
+  video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.setAttribute("aria-pressed", String(paused));
+    pause.setAttribute("aria-label", paused ? "Play the background video" : "Pause the background video");
+    sync();
+  });
+  const start = () => {
+    for (const s of video.querySelectorAll("source[data-src]")) s.src = s.dataset.src;
+    video.load();
+    pause.hidden = false;
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(video);
+  };
+  if (document.readyState === "complete") start(); else addEventListener("load", start, { once: true });
+}
+
 const D = window.F1;
 const fill = (slots) => {
   for (const [name, html] of Object.entries(slots)) {

@@ -1,4 +1,4 @@
-# F1 race predictor
+# Gridlock: F1 race predictions
 
 Predicts F1 finishing order, DNF risk and safety-car / red-flag likelihood from pre-race
 information (grid, qualifying gaps, form, reliability, track history, weather), and compares
@@ -52,7 +52,8 @@ python sc_calls.py                  # pit-or-stay under SC learned from teams, v
 safety car risk by lap, tyre wear (pre-race estimate vs measured, and each team vs the field), and the
 strategy calls vs what teams did. It is a static page: `docs/render.js` builds the HTML for both the live
 page (`docs/app.js`) and a build-time prerender (`docs/prerender.mjs`), so the page reads without JavaScript
-too. The WebGL grounds fall back to still CSS without WebGL and under reduced motion. Rebuild its data after
+too. The hero loop (`docs/media`) loads after the page and falls back to its poster under reduced motion or
+Save-Data; the cards' WebGL grounds fall back to still CSS. Rebuild its data after
 re-running the models with:
 
 ```bash
