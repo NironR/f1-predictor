@@ -53,7 +53,7 @@
   /* the GL mark; in the nav, hovering it fills the gap between each letter's two lines: the G from its crossbar round
      to the top, then the L from the top down and along its foot (leaving runs it back, L first) */
   .nav__logo .gl { height: 1.2em; width: auto; flex: none; }
-  .gl__fill { fill: none; stroke: #e10600; stroke-width: 8; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+  .gl__fill { fill: none; stroke: currentColor; stroke-width: 8; stroke-dasharray: 1 1; stroke-dashoffset: 1;
     transition: stroke-dashoffset .3s cubic-bezier(0, .55, .45, 1) .2s; }
   .gl__fill--l { transition: stroke-dashoffset .2s cubic-bezier(.55, 0, 1, .45); }
   .nav__logo:is(:hover, :focus-visible) .gl__fill { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.55, 0, 1, .45); }
