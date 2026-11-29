@@ -50,6 +50,15 @@
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- page CSS: only inside the visuals (the race windows and the four model fragments), one --p-h for the card group -->
 <style>
+  /* the GL mark; in the nav, hovering it fills the gap between each letter's two lines: the G from its crossbar round
+     to the top, then the L from the top down and along its foot (leaving runs it back, L first) */
+  .nav__logo .gl { height: 1.2em; width: auto; flex: none; }
+  .gl__fill { fill: none; stroke: currentColor; stroke-width: 8; stroke-dasharray: 1 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset .3s cubic-bezier(0, .55, .45, 1) .2s; }
+  .gl__fill--l { transition: stroke-dashoffset .2s cubic-bezier(.55, 0, 1, .45); }
+  .nav__logo:is(:hover, :focus-visible) .gl__fill { stroke-dashoffset: 0; transition: stroke-dashoffset .45s cubic-bezier(.55, 0, 1, .45); }
+  .nav__logo:is(:hover, :focus-visible) .gl__fill--l { transition: stroke-dashoffset .3s cubic-bezier(0, .55, .45, 1) .45s; }
+  @media (prefers-reduced-motion: reduce) { .gl__fill { transition: none !important; } }
   /* the models: a heading with a rule, then two columns of picture cards, the right column starting level with
      the heading (so it sits a step above the left); each card's ground fills it, its words over a fade at the foot */
   #models .mcols { display: grid; gap: var(--s-5); align-items: start; }
@@ -269,7 +278,7 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Gridlock</a>
+    <a class="nav__logo" href="#top"><svg class="gl" viewBox="0 0 233.1 133.3" aria-hidden="true"><clipPath id="gl-g"><path d="M192 0L38.6 0 0.2 66.5 38.6 133.3 115.4 133.3 166.9 43.8 90.5 43.8 83.6 56.5 80.2 61.8 73.3 74.5 113.6 74.5 97.6 102.6 56.6 102.6 35.8 66.9 56.5 30.7 174.1 30.7 181.8 17.9 185.6 12.8Z"/></clipPath><clipPath id="gl-l"><path d="M198 0L121.8 133.3 202 133.3 208.9 120.5 212.3 115.5 219.2 102.7 175.1 102.7 233.1 0Z"/></clipPath><path fill="currentColor" d="M192 0L38.6 0 0.2 66.5 38.6 133.3 115.4 133.3 166.9 43.8 90.5 43.8 83.6 56.5 144.2 56.5 108.1 120.5 46.5 120.5 15.1 66.9 46.4 12.8 185.6 12.8ZM49.4 17.9L20.9 66.9 49 115.5 105 115.5 136.1 61.8 80.2 61.8 73.3 74.5 113.6 74.5 97.6 102.6 56.6 102.6 35.8 66.9 56.5 30.7 174.1 30.7 181.8 17.9ZM212.5 0L198 0 121.8 133.3 202 133.3 208.9 120.5 144.3 120.5ZM233.1 0L218.9 0 152.5 115.5 212.3 115.5 219.2 102.7 175.1 102.7Z"/><path class="gl__fill gl__fill--g" clip-path="url(#gl-g)" pathLength="1" d="M76 59.15H140.1L106.6 118H47.75L18 66.9 47.9 15.35H192"/><path class="gl__fill gl__fill--l" clip-path="url(#gl-l)" pathLength="1" d="M219 -5.8L148.4 118H218"/></svg>Gridlock</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#races">Races</a></div>
       <div class="nav__item">
@@ -498,7 +507,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Gridlock</a>
+          <a class="nav__logo" href="#top"><svg class="gl" viewBox="0 0 233.1 133.3" aria-hidden="true"><path fill="currentColor" d="M192 0L38.6 0 0.2 66.5 38.6 133.3 115.4 133.3 166.9 43.8 90.5 43.8 83.6 56.5 144.2 56.5 108.1 120.5 46.5 120.5 15.1 66.9 46.4 12.8 185.6 12.8ZM49.4 17.9L20.9 66.9 49 115.5 105 115.5 136.1 61.8 80.2 61.8 73.3 74.5 113.6 74.5 97.6 102.6 56.6 102.6 35.8 66.9 56.5 30.7 174.1 30.7 181.8 17.9ZM212.5 0L198 0 121.8 133.3 202 133.3 208.9 120.5 144.3 120.5ZM233.1 0L218.9 0 152.5 115.5 212.3 115.5 219.2 102.7 175.1 102.7Z"/></svg>Gridlock</a>
           <p class="footer__lede">Formula 1 predictions, checked against results.</p>
         </div>
         <div class="span-2 footer__col"><h3>Races</h3><ul><li><a href="#races">Race explorer</a></li><li><a href="#statement">How we test</a></li></ul></div>
