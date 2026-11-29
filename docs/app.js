@@ -4,7 +4,8 @@ import { key, pageSlots, raceSlots } from "./render.js";
 // The hero loop: the poster paints first; the sources attach once the page has loaded, never under reduced
 // motion or Save-Data. It fades in once it plays, and pauses off screen or when the visitor pauses it.
 const video = document.querySelector("[data-hero-video]");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const still = reduced || navigator.connection?.saveData;
 if (video && !still) {
   const pause = document.querySelector("[data-hero-pause]");
   let paused = false, onScreen = true;
@@ -37,10 +38,19 @@ function pick(race, focusRow = false) {
   if (focusRow) document.querySelector(`[data-rp="rows"] [data-key="${key(race)}"]`)?.focus();
 }
 
+// A new season comes in: the list rows rise and fade in one after another, the open race with them
 function pickSeason(season) {
   const races = D.races.filter((r) => r.season === season);
-  if (races.length) pick(races.at(-1));
+  if (!races.length) return;
+  pick(races.at(-1));
+  if (reduced) return;
+  const rows = document.querySelector('[data-rp="rows"]')?.children ?? [];
+  const open = document.querySelector('[data-rp="open"]')?.children ?? [];
+  [...rows].forEach((el, i) => rise(el, Math.min(i, 12) * 30));
+  [...open].forEach((el, i) => rise(el, 80 + i * 40));
 }
+const rise = (el, delay) => el.animate([{ opacity: 0, translate: "0 10px" }, { opacity: 1, translate: "0 0" }],
+  { duration: 450, delay, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" });
 
 if (D) {
   fill(pageSlots(D));
