@@ -50,9 +50,30 @@
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- page CSS: only inside the visuals (the race windows and the four model fragments), one --p-h for the card group -->
 <style>
-  #models .panel { --p-h: 336px; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #models .panel { --p-h: 220px; } }
-  @media (max-width: 639px) { #models .panel { --p-h: 136px; } #models-h .muted { display: none; } }
+  /* the models: a heading with a rule, then two columns of picture cards, the right column starting level with
+     the heading (so it sits a step above the left); each card's ground fills it, its words over a fade at the foot */
+  #models .mcols { display: grid; gap: var(--s-5); align-items: start; }
+  #models .mcol { display: grid; gap: var(--s-5); }
+  #models .mhead { display: flex; align-items: center; gap: var(--s-6); min-height: 96px; }
+  #models .mhead::after { content: ""; flex: 1; max-width: 280px; height: 1px; background: var(--line-strong); }
+  #models .mcard { display: grid; padding: 0; }
+  #models .mcard > * { grid-area: 1 / 1; }
+  #models .mcard > .panel { --p-h: 640px; margin: 0; border-radius: 0; }
+  #models .mcard__body { position: relative; z-index: 5; align-self: end; padding: 96px var(--c-pad) var(--c-pad);
+    background: linear-gradient(transparent, color-mix(in oklab, var(--card) 92%, transparent) 42%, var(--card)); }
+  #models .mcard__body > p { margin-top: 8px; max-width: 46ch; color: var(--c-text); }
+  /* a lighter red than the buttons' #e10600: readable at link size on the dark card (about 5:1) */
+  #models .card__link { color: #ff4d45; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 900px) { #models .mcols { grid-template-columns: 1fr 1fr; } }
+  /* narrower columns wrap the card text to more lines: a taller card keeps the team chart clear of it */
+  @media (min-width: 900px) and (max-width: 1279px) { #models .mcard > .panel { --p-h: 700px; } }
+  /* a phone: the words under the picture, not over it */
+  @media (max-width: 639px) {
+    #models .mhead { min-height: 0; }
+    #models .mcard > * { grid-area: auto; }
+    #models .mcard > .panel { --p-h: 220px; }
+    #models .mcard__body { padding-top: var(--c-pad); background: none; }
+  }
   /* the results table keeps its three columns on a tablet, so the section stays one screen */
   @media (min-width: 640px) and (max-width: 1023px) { #results .rp-table__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } #results .rp-table__row > * { grid-column: auto; padding-block: var(--s-5); } }
   @media (min-width: 820px) and (max-width: 1023px) { #results .rp-table__row > * { padding-block: var(--s-6) var(--s-7); } }
@@ -133,13 +154,12 @@
   .rp-scale::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--u-line); }
   .rp-scale .rp-zero { position: absolute; top: 4px; bottom: 4px; width: 1px; background: var(--u-line-2); }
   .rp-scale i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
-  .rp-scale .rp-se { height: 2px; background: var(--u-ink); transform: translateY(-50%); }
+  .rp-scale .rp-se { height: 2px; background: var(--c, var(--u-ink)); transform: translateY(-50%); }
   .rp-scale .rp-p { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--u-muted); }
-  .rp-scale .rp-a { width: 10px; height: 10px; border-radius: 50%; background: var(--u-ink); }
+  .rp-scale .rp-a { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--u-ink)); }
   .rp-div { position: relative; height: 12px; }
   .rp-div::before { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1px; background: var(--u-line-2); }
-  .rp-div i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--u-text-2); }
-  .rp-div i.is-top { background: var(--accent); }
+  .rp-div i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c, var(--u-text-2)); }
   .rp-pits .rp-line { grid-template-columns: 48px minmax(0, 1fr) 96px; }
   .rp-pits .rp-a { background: var(--u-ink); }
   .rp-pits .rp-p { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -178,8 +198,8 @@
   /* the method diagram: tall beside its text on a desktop, shorter where a tablet stacks them */
   /* a tablet stacks the four cards and the method diagram under its text: panels and frame sized so the
      stack fills its screens, never leaving a hole between the two groups */
-  @media (min-width: 640px) and (max-width: 819px) { #method .frame--split { --ratio: 72%; } #models .panel { --p-h: 470px; } }
-  @media (min-width: 820px) and (max-width: 1023px) { #method .frame--split { --ratio: 85%; } #models .panel { --p-h: 620px; } }
+  @media (min-width: 640px) and (max-width: 819px) { #method .frame--split { --ratio: 72%; } }
+  @media (min-width: 820px) and (max-width: 1023px) { #method .frame--split { --ratio: 85%; } }
   /* the nav: the name on the left; the links and the call to action together on the right, the action a pill */
   @media (min-width: 1024px) {
     .nav__links { justify-content: flex-end; }
@@ -239,7 +259,7 @@
            page holds seven sections, so one moment)
      plan: hero (1) the title alone over a background loop, a scroll cue ·
            #races app-frame (1) every race since 2021, the list beside the open race ·
-           #models features-2x2 (2, .g2) four model fragments for the race picked above ·
+           #models staggered picture cards (2) four model fragments for the race picked above, two columns ·
            #statement word-highlight (1) how every number is tested ·
            #method split-text-left (1) the four data sources into the pipeline, a bowtie diagram ·
            #results comparison-table (1) each model against its baseline, the safety car call admitted ·
@@ -311,7 +331,7 @@
   <section class="section" id="races" aria-labelledby="races-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="races-h">Following every race since 2021</h2>
+        <h2 class="span-5" id="races-h">Every race since 2021</h2>
         <p class="span-6 start-7 t-lead muted">Pick a season, then a race. We show where each driver started, where the model placed them before the lights went out, and where they finished. <a class="link" href="#results">See the scores</a></p>
       </div>
       <div class="ui app fill" role="region" aria-label="Race explorer">
@@ -339,52 +359,62 @@
     </div>
   </section>
 
-  <section class="section g2" id="models" aria-labelledby="models-h">
+  <section class="section" id="models" aria-labelledby="models-h" style="--h: 2">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="models-h">Modelling every race from the start to the flag. <span class="muted">Each card follows the race you picked.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row span-6">
-            <h3>Scoring safety car risk on every lap</h3>
-            <p>Built on lap 1, restarts, retirements and rain, it ranks the real starts at an AUC of <span data-rp="m-auc"><!--rp:m-auc-->0.79<!--/rp:m-auc--></span>.</p>
-            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="21" data-fx-palette='{"bg":"#f0e9dd","surface":"#f6f1e8","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0,"speed":0}'>
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel rp-frag" data-rp="f-sc" role="img" aria-label="Safety car risk for each lap of the picked race"><!--rp:f-sc--><div class="rp-head"><b>Safety car risk per lap</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-bars"><i style="height:100%"></i><i style="height:2.8960817717206133%"></i><i style="height:2.8960817717206133%"></i><i style="height:2.8534923339011926%"></i><i style="height:2.8534923339011926%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.72572402044293%"></i><i style="height:2.72572402044293%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.597955706984668%"></i><i style="height:2.597955706984668%"></i><i style="height:2.555366269165247%"></i><i style="height:26.703577512776832%"></i><i style="height:26.53321976149915%"></i><i style="height:27.85349233390119%"></i><i style="height:27.640545144804086%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.72572402044293%"></i><i style="height:2.72572402044293%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.597955706984668%"></i><i style="height:2.597955706984668%"></i><i style="height:2.555366269165247%"></i><i style="height:2.555366269165247%"></i><i style="height:2.512776831345826%"></i><i style="height:2.512776831345826%"></i><i style="height:2.512776831345826%"></i><i style="height:2.4701873935264054%"></i><i style="height:2.4701873935264054%"></i><i style="height:2.4275979557069847%"></i><i style="height:2.4275979557069847%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.342419080068143%"></i><i style="height:2.342419080068143%"></i><i style="height:2.2998296422487225%"></i><i style="height:2.2998296422487225%"></i><i style="height:2.2998296422487225%"></i></div><div class="rp-axis rp-mono"><span>Lap 1</span><span>Lap 50</span></div><p class="rp-note">No safety car. Risk averaged 1.5% a lap.</p><!--/rp:f-sc--></div>
-              </div></div>
+      <div class="mcols">
+        <div class="mcol">
+          <div class="mhead"><h2 id="models-h">Start to flag</h2></div>
+          <article class="card mcard">
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="21" data-fx-palette='{"bg":"#dde2e9","surface":"#eceff3","ink":"#1b1f26","accent":"#4a6a8c"}' data-fx-params='{"drift":0,"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
+            <div class="ui ui-panel rp-frag" data-rp="f-sc" role="img" aria-label="Safety car risk for each lap of the picked race"><!--rp:f-sc--><div class="rp-head"><b>Safety car risk per lap</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-bars"><i style="height:100%"></i><i style="height:2.8960817717206133%"></i><i style="height:2.8960817717206133%"></i><i style="height:2.8534923339011926%"></i><i style="height:2.8534923339011926%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.72572402044293%"></i><i style="height:2.72572402044293%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.597955706984668%"></i><i style="height:2.597955706984668%"></i><i style="height:2.555366269165247%"></i><i style="height:26.703577512776832%"></i><i style="height:26.53321976149915%"></i><i style="height:27.85349233390119%"></i><i style="height:27.640545144804086%"></i><i style="height:2.8109028960817715%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.7683134582623508%"></i><i style="height:2.72572402044293%"></i><i style="height:2.72572402044293%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6831345826235093%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.6405451448040886%"></i><i style="height:2.597955706984668%"></i><i style="height:2.597955706984668%"></i><i style="height:2.555366269165247%"></i><i style="height:2.555366269165247%"></i><i style="height:2.512776831345826%"></i><i style="height:2.512776831345826%"></i><i style="height:2.512776831345826%"></i><i style="height:2.4701873935264054%"></i><i style="height:2.4701873935264054%"></i><i style="height:2.4275979557069847%"></i><i style="height:2.4275979557069847%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.3850085178875635%"></i><i style="height:2.342419080068143%"></i><i style="height:2.342419080068143%"></i><i style="height:2.2998296422487225%"></i><i style="height:2.2998296422487225%"></i><i style="height:2.2998296422487225%"></i></div><div class="rp-axis rp-mono"><span>Lap 1</span><span>Lap 50</span></div><p class="rp-note">No safety car. Risk averaged 1.5% a lap.</p><!--/rp:f-sc--></div>
+            </div></div>
+            </div>
+            <div class="mcard__body">
+              <h3>Scoring safety car risk on every lap</h3>
+              <p>Built on lap 1, restarts, retirements and rain, it ranks the real starts at an AUC of <span data-rp="m-auc"><!--rp:m-auc-->0.79<!--/rp:m-auc--></span>.</p>
+              <a class="card__link" href="https://github.com/NironR/f1-predictor/blob/main/sc_laps.py">See the lap model <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </article>
-          <article class="card card--row span-6">
-            <h3>Measuring tyre wear for each compound</h3>
-            <p>Seconds lost per lap of tyre age, fitted on clean laps with fuel burn taken out.</p>
-            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="22" data-fx-palette='{"bg":"#f0e9dd","surface":"#f6f1e8","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0,"speed":0}'>
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
-                <div class="ui ui-panel rp-frag" data-rp="f-tyres" role="img" aria-label="Tyre wear for each compound in the picked race"><!--rp:f-tyres--><div class="rp-head"><b>Tyre wear, seconds per lap of age</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-lines"><div class="rp-line"><span>Soft</span><span class="rp-scale"><i class="rp-zero" style="left:33.171324422843256%"></i><i class="rp-se" style="left:0%;width:calc(37.91008505467801% - 0%)"></i><i class="rp-p" style="left:85.78371810449575%"></i><i class="rp-a" style="left:18.955042527339%"></i></span><span class="rp-line__v rp-mono">−0.012</span></div><div class="rp-line"><span>Medium</span><span class="rp-scale"><i class="rp-zero" style="left:33.171324422843256%"></i><i class="rp-se" style="left:7.776427703523689%;width:calc(46.172539489671934% - 7.776427703523689%)"></i><i class="rp-p" style="left:100%"></i><i class="rp-a" style="left:26.97448359659781%"></i></span><span class="rp-line__v rp-mono">−0.005</span></div></div><div class="rp-axis"><span class="rp-key"><i class="rp-dot rp-dot--ring"></i>Before the race</span><span class="rp-key"><i class="rp-dot"></i>Measured</span></div><!--/rp:f-tyres--></div>
-              </div></div>
+          <article class="card mcard">
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="24" data-fx-palette='{"bg":"#dde2e9","surface":"#eceff3","ink":"#1b1f26","accent":"#4a6a8c"}' data-fx-params='{"drift":0,"speed":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
+            <div class="ui ui-panel rp-frag" data-rp="f-pits" role="img" aria-label="Real first stops beside the live assistant's call in the picked race"><!--rp:f-pits--><div class="rp-head"><b>First stop: real and called</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><p class="rp-empty">No replayed first stops for this race. The replay covers green-flag stops in dry races from 2023.</p><!--/rp:f-pits--></div>
+            </div></div>
+            </div>
+            <div class="mcard__body">
+              <h3>Calling the pit window</h3>
+              <p>Eight laps out, our assistant names a lap: within three of the real stop <span data-rp="m-pit"><!--rp:m-pit-->31%<!--/rp:m-pit--></span> of the time.</p>
+              <a class="card__link" href="https://github.com/NironR/f1-predictor/blob/main/assist.py">See the assistant <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
           </article>
         </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row span-6">
-          <h3>Comparing tyre wear across teams</h3>
-          <p>Each team against the field: real over a season, rarely from race to race.</p>
-          <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="23" data-fx-palette='{"bg":"#f0e9dd","surface":"#f6f1e8","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0,"speed":0}'>
+        <div class="mcol">
+          <article class="card mcard">
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="22" data-fx-palette='{"bg":"#dde2e9","surface":"#eceff3","ink":"#1b1f26","accent":"#4a6a8c"}' data-fx-params='{"drift":0,"speed":0}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
-              <div class="ui ui-panel rp-frag" data-rp="f-teams" role="img" aria-label="Each team's tyre wear against the field in the picked race"><!--rp:f-teams--><div class="rp-head"><b>Team wear against the field</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-lines"><div class="rp-line"><span>Racing Bulls</span><span class="rp-div"><i style="left:22.48134328358209%;width:27.51865671641791%"></i></span><span class="rp-line__v rp-mono">−0.029</span></div><div class="rp-line"><span>Alpine</span><span class="rp-div"><i style="left:25.55970149253731%;width:24.44029850746269%"></i></span><span class="rp-line__v rp-mono">−0.026</span></div><div class="rp-line"><span>McLaren</span><span class="rp-div"><i style="left:29.01119402985075%;width:20.98880597014925%"></i></span><span class="rp-line__v rp-mono">−0.022</span></div><div class="rp-line"><span>Williams</span><span class="rp-div"><i style="left:36.940298507462686%;width:13.059701492537313%"></i></span><span class="rp-line__v rp-mono">−0.014</span></div><div class="rp-line"><span>Red Bull</span><span class="rp-div"><i style="left:39.08582089552239%;width:10.914179104477611%"></i></span><span class="rp-line__v rp-mono">−0.012</span></div><div class="rp-line"><span>Mercedes</span><span class="rp-div"><i style="left:44.02985074626866%;width:5.970149253731343%"></i></span><span class="rp-line__v rp-mono">−0.006</span></div><div class="rp-line"><span>Ferrari</span><span class="rp-div"><i style="left:44.68283582089552%;width:5.317164179104478%"></i></span><span class="rp-line__v rp-mono">−0.006</span></div><div class="rp-line"><span>Sauber / Audi</span><span class="rp-div"><i style="left:47.57462686567164%;width:2.4253731343283578%"></i></span><span class="rp-line__v rp-mono">−0.003</span></div><div class="rp-line"><span>Haas</span><span class="rp-div"><i style="left:50%;width:8.395522388059701%"></i></span><span class="rp-line__v rp-mono">+0.009</span></div><div class="rp-line"><span>Aston Martin</span><span class="rp-div"><i style="left:50%;width:46.548507462686565%"></i></span><span class="rp-line__v rp-mono">+0.050</span></div><div class="rp-line"><span>Cadillac</span><span class="rp-div"><i class="is-top" style="left:50%;width:50%"></i></span><span class="rp-line__v rp-mono">+0.054</span></div></div><!--/rp:f-teams--></div>
+            <div class="ui ui-panel rp-frag" data-rp="f-tyres" role="img" aria-label="Tyre wear for each compound in the picked race"><!--rp:f-tyres--><div class="rp-head"><b>Tyre wear, seconds per lap of age</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-lines"><div class="rp-line" style="--c:#f0362b"><span>Soft</span><span class="rp-scale"><i class="rp-zero" style="left:33.171324422843256%"></i><i class="rp-se" style="left:0%;width:calc(37.91008505467801% - 0%)"></i><i class="rp-p" style="left:85.78371810449575%"></i><i class="rp-a" style="left:18.955042527339%"></i></span><span class="rp-line__v rp-mono">−0.012</span></div><div class="rp-line" style="--c:#ffd100"><span>Medium</span><span class="rp-scale"><i class="rp-zero" style="left:33.171324422843256%"></i><i class="rp-se" style="left:7.776427703523689%;width:calc(46.172539489671934% - 7.776427703523689%)"></i><i class="rp-p" style="left:100%"></i><i class="rp-a" style="left:26.97448359659781%"></i></span><span class="rp-line__v rp-mono">−0.005</span></div></div><div class="rp-axis"><span class="rp-key"><i class="rp-dot rp-dot--ring"></i>Before the race</span><span class="rp-key"><i class="rp-dot"></i>Measured</span></div><!--/rp:f-tyres--></div>
             </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-6">
-          <h3>Calling the pit window</h3>
-          <p>Eight laps out, our assistant names a lap: within three of the real stop <span data-rp="m-pit"><!--rp:m-pit-->31%<!--/rp:m-pit--></span> of the time.</p>
-          <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="24" data-fx-palette='{"bg":"#f0e9dd","surface":"#f6f1e8","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0,"speed":0}'>
+            </div>
+            <div class="mcard__body">
+              <h3>Measuring tyre wear for each compound</h3>
+              <p>Seconds lost per lap of tyre age, fitted on clean laps with fuel burn taken out.</p>
+              <a class="card__link" href="https://github.com/NironR/f1-predictor/blob/main/tyres.py">See the wear model <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+          <article class="card mcard">
+            <div class="panel panel--flush" data-fx="painterly-landscape" data-fx-seed="23" data-fx-palette='{"bg":"#dde2e9","surface":"#eceff3","ink":"#1b1f26","accent":"#4a6a8c"}' data-fx-params='{"drift":0,"speed":0}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:480px;--ax:max(24px, 50% - 240px);--ay:40px;--ay-sm:16px">
-              <div class="ui ui-panel rp-frag" data-rp="f-pits" role="img" aria-label="Real first stops beside the live assistant's call in the picked race"><!--rp:f-pits--><div class="rp-head"><b>First stop: real and called</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><p class="rp-empty">No replayed first stops for this race. The replay covers green-flag stops in dry races from 2023.</p><!--/rp:f-pits--></div>
+            <div class="ui ui-panel rp-frag" data-rp="f-teams" role="img" aria-label="Each team's tyre wear against the field in the picked race"><!--rp:f-teams--><div class="rp-head"><b>Team wear against the field</b><span class="rp-sp"></span><span>Las Vegas GP 2026</span></div><div class="rp-lines"><div class="rp-line"><span>Racing Bulls</span><span class="rp-div"><i style="--c:#6692ff;left:22.48134328358209%;width:27.51865671641791%"></i></span><span class="rp-line__v rp-mono">−0.029</span></div><div class="rp-line"><span>Alpine</span><span class="rp-div"><i style="--c:#ff87bc;left:25.55970149253731%;width:24.44029850746269%"></i></span><span class="rp-line__v rp-mono">−0.026</span></div><div class="rp-line"><span>McLaren</span><span class="rp-div"><i style="--c:#ff8000;left:29.01119402985075%;width:20.98880597014925%"></i></span><span class="rp-line__v rp-mono">−0.022</span></div><div class="rp-line"><span>Williams</span><span class="rp-div"><i style="--c:#64c4ff;left:36.940298507462686%;width:13.059701492537313%"></i></span><span class="rp-line__v rp-mono">−0.014</span></div><div class="rp-line"><span>Red Bull</span><span class="rp-div"><i style="--c:#3671c6;left:39.08582089552239%;width:10.914179104477611%"></i></span><span class="rp-line__v rp-mono">−0.012</span></div><div class="rp-line"><span>Mercedes</span><span class="rp-div"><i style="--c:#27f4d2;left:44.02985074626866%;width:5.970149253731343%"></i></span><span class="rp-line__v rp-mono">−0.006</span></div><div class="rp-line"><span>Ferrari</span><span class="rp-div"><i style="--c:#e80020;left:44.68283582089552%;width:5.317164179104478%"></i></span><span class="rp-line__v rp-mono">−0.006</span></div><div class="rp-line"><span>Sauber / Audi</span><span class="rp-div"><i style="--c:#8f0d1f;left:47.57462686567164%;width:2.4253731343283578%"></i></span><span class="rp-line__v rp-mono">−0.003</span></div><div class="rp-line"><span>Haas</span><span class="rp-div"><i style="--c:#ffffff;left:50%;width:8.395522388059701%"></i></span><span class="rp-line__v rp-mono">+0.009</span></div><div class="rp-line"><span>Aston Martin</span><span class="rp-div"><i style="--c:#00665e;left:50%;width:46.548507462686565%"></i></span><span class="rp-line__v rp-mono">+0.050</span></div><div class="rp-line"><span>Cadillac</span><span class="rp-div"><i style="--c:#ffffff;left:50%;width:50%"></i></span><span class="rp-line__v rp-mono">+0.054</span></div></div><!--/rp:f-teams--></div>
             </div></div>
-          </div>
-        </article>
+            </div>
+            <div class="mcard__body">
+              <h3>Comparing tyre wear across teams</h3>
+              <p>Each team against the field: real over a season, rarely from race to race.</p>
+              <a class="card__link" href="https://github.com/NironR/f1-predictor/blob/main/tyres.py">See the team model <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
