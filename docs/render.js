@@ -9,6 +9,15 @@ export const day = (iso) => (iso ? `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 
 export const key = (r) => `${r.season}-${r.round}`;
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 const COMP = { SOFT: "Soft", MEDIUM: "Medium", HARD: "Hard" };
+// Pirelli's compound colours (the red a touch brighter, to read on the dark window)
+const COMP_COLOUR = { SOFT: "#f0362b", MEDIUM: "#ffd100", HARD: "#f2f2f2" };
+// each team's primary livery colour (coloracci.ai's 2026 list); a team with two takes the one that keeps it apart
+// from the others: Mercedes turquoise, Alpine pink, Racing Bulls blue, Audi a dark take on its red (Ferrari has the bright one)
+const TEAM_COLOUR = {
+  "Alpine": "#ff87bc", "Aston Martin": "#00665e", "Cadillac": "#ffffff", "Ferrari": "#e80020", "Haas": "#ffffff",
+  "McLaren": "#ff8000", "Mercedes": "#27f4d2", "Racing Bulls": "#6692ff", "Red Bull": "#3671c6",
+  "Sauber / Audi": "#8f0d1f", "Williams": "#64c4ff",
+};
 
 // ---- the race list ----
 export function seasons(D, season, phone = false) {
@@ -79,7 +88,7 @@ export function fragTyres(race) {
   const lo = Math.min(0, ...vals), hi = Math.max(0.05, ...vals), x = (v) => `${((v - lo) / (hi - lo)) * 100}%`;
   return head + `<div class="rp-lines">` + comps.map((c) => {
     const d = t[c];
-    return `<div class="rp-line"><span>${COMP[c]}</span><span class="rp-scale"><i class="rp-zero" style="left:${x(0)}"></i>`
+    return `<div class="rp-line" style="--c:${COMP_COLOUR[c]}"><span>${COMP[c]}</span><span class="rp-scale"><i class="rp-zero" style="left:${x(0)}"></i>`
       + `<i class="rp-se" style="left:${x(d.measured - d.se)};width:calc(${x(d.measured + d.se)} - ${x(d.measured - d.se)})"></i>`
       + (d.pre !== null ? `<i class="rp-p" style="left:${x(d.pre)}"></i>` : "") + `<i class="rp-a" style="left:${x(d.measured)}"></i></span>`
       + `<span class="rp-line__v rp-mono">${d.measured >= 0 ? "+" : "−"}${Math.abs(d.measured).toFixed(3)}</span></div>`;
@@ -89,10 +98,10 @@ export function fragTyres(race) {
 export function fragTeams(race) {
   const teams = race.teams || [], head = fragHead("Team wear against the field", race);
   if (!teams.length) return head + `<p class="rp-empty">No team wear measured for this race.</p>`;
-  const m = Math.max(0.02, ...teams.map((d) => Math.abs(d.tw))), top = teams.reduce((a, b) => (Math.abs(b.tw) > Math.abs(a.tw) ? b : a));
+  const m = Math.max(0.02, ...teams.map((d) => Math.abs(d.tw)));
   return head + `<div class="rp-lines">` + teams.map((d) => {
     const w = (Math.abs(d.tw) / m) * 50;
-    return `<div class="rp-line"><span>${esc(d.team)}</span><span class="rp-div"><i${d === top ? ' class="is-top"' : ""} style="left:${d.tw < 0 ? 50 - w : 50}%;width:${Math.max(w, 0.5)}%"></i></span>`
+    return `<div class="rp-line"><span>${esc(d.team)}</span><span class="rp-div"><i style="--c:${TEAM_COLOUR[d.team] ?? "var(--u-text-2)"};left:${d.tw < 0 ? 50 - w : 50}%;width:${Math.max(w, 0.5)}%"></i></span>`
       + `<span class="rp-line__v rp-mono">${d.tw >= 0 ? "+" : "−"}${Math.abs(d.tw).toFixed(3)}</span></div>`;
   }).join("") + `</div>`;
 }
