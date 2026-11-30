@@ -6,18 +6,18 @@
     "always_pit": 0.6198
   },
   "finish": {
-    "model_spearman": 0.6663,
-    "grid_spearman": 0.6313,
-    "model_mae": 3.3113,
-    "grid_mae": 3.452,
-    "races": 135.0
+    "model_spearman": 0.6676,
+    "grid_spearman": 0.6328,
+    "model_mae": 3.3037,
+    "grid_mae": 3.4427,
+    "races": 136.0
   },
   "sc_lap": {
-    "auc": 0.7872,
-    "lap1_baseline_auc": 0.5915
+    "auc": 0.7881,
+    "lap1_baseline_auc": 0.594
   },
   "tyre_in_race": {
-    "mae_pre_race": 0.033,
+    "mae_pre_race": 0.0331,
     "mae_after_20": 0.0263,
     "mae_after_40": 0.0209
   },

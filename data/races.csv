@@ -3919,3 +3919,25 @@ season,round,race,circuit,date,time,lat,lon,driver,team,grid,position,status,lap
 2026,21,Las Vegas Grand Prix,vegas,2026-11-22,04:00:00Z,36.1147,-115.173,arvid_lindblad,rb,5,20,Retired,19,0.0,6.0,95.456,94.963,94.668,0.0,10.05,,0.0,0.0,0.0
 2026,21,Las Vegas Grand Prix,vegas,2026-11-22,04:00:00Z,36.1147,-115.173,perez,cadillac,16,21,Retired,17,0.0,18.0,97.38300000000001,,,0.0,10.05,,0.0,0.0,0.0
 2026,21,Las Vegas Grand Prix,vegas,2026-11-22,04:00:00Z,36.1147,-115.173,albon,williams,14,22,Did not start,0,0.0,16.0,95.856,96.125,,0.0,10.05,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,antonelli,mercedes,2,1,Finished,57,25.0,2.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,russell,mercedes,1,2,Finished,57,18.0,1.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,piastri,mclaren,4,3,Finished,57,15.0,4.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,max_verstappen,red_bull,6,4,Finished,57,12.0,6.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,norris,mclaren,3,5,Finished,57,10.0,3.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,hamilton,ferrari,9,6,Finished,57,8.0,9.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,leclerc,ferrari,7,7,Finished,57,6.0,7.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,hadjar,red_bull,5,8,Finished,57,4.0,5.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,lawson,rb,10,9,Lapped,56,2.0,10.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,bortoleto,audi,13,10,Lapped,56,1.0,13.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,bearman,haas,11,11,Lapped,56,0.0,11.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,hulkenberg,audi,15,12,Lapped,56,0.0,16.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,colapinto,alpine,14,13,Lapped,56,0.0,14.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,gasly,alpine,12,14,Lapped,56,0.0,12.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,sainz,williams,16,15,Lapped,56,0.0,17.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,rafael_camara,haas,18,16,Lapped,56,0.0,15.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,albon,williams,17,17,Lapped,55,0.0,18.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,perez,cadillac,22,18,Lapped,55,0.0,22.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,bottas,cadillac,21,19,Lapped,54,0.0,21.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,alonso,aston_martin,19,20,Retired,34,0.0,19.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,stroll,aston_martin,20,21,Retired,25,0.0,20.0,,,,0.0,24.1,,0.0,0.0,0.0
+2026,22,Qatar Grand Prix,losail,2026-11-29,16:00:00Z,25.49,51.4542,arvid_lindblad,rb,8,22,Retired,12,0.0,8.0,,,,0.0,24.1,,0.0,0.0,0.0

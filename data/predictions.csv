@@ -2739,3 +2739,25 @@ season,round,race,driver,team,grid,pred_rank,position,status,beat_prediction_by
 2026,21,Las Vegas Grand Prix,arvid_lindblad,rb,5,9,20,Retired,-11
 2026,21,Las Vegas Grand Prix,perez,cadillac,16,16,21,Retired,-5
 2026,21,Las Vegas Grand Prix,albon,williams,14,18,22,Did not start,-4
+2026,22,Qatar Grand Prix,antonelli,mercedes,2,1,1,Finished,0
+2026,22,Qatar Grand Prix,russell,mercedes,1,3,2,Finished,1
+2026,22,Qatar Grand Prix,piastri,mclaren,4,5,3,Finished,2
+2026,22,Qatar Grand Prix,max_verstappen,red_bull,6,4,4,Finished,0
+2026,22,Qatar Grand Prix,norris,mclaren,3,2,5,Finished,-3
+2026,22,Qatar Grand Prix,hamilton,ferrari,9,8,6,Finished,2
+2026,22,Qatar Grand Prix,leclerc,ferrari,7,6,7,Finished,-1
+2026,22,Qatar Grand Prix,hadjar,red_bull,5,7,8,Finished,-1
+2026,22,Qatar Grand Prix,lawson,rb,10,10,9,Lapped,1
+2026,22,Qatar Grand Prix,bortoleto,audi,13,12,10,Lapped,2
+2026,22,Qatar Grand Prix,bearman,haas,11,14,11,Lapped,3
+2026,22,Qatar Grand Prix,hulkenberg,audi,15,13,12,Lapped,1
+2026,22,Qatar Grand Prix,colapinto,alpine,14,15,13,Lapped,2
+2026,22,Qatar Grand Prix,gasly,alpine,12,11,14,Lapped,-3
+2026,22,Qatar Grand Prix,sainz,williams,16,16,15,Lapped,1
+2026,22,Qatar Grand Prix,rafael_camara,haas,18,22,16,Lapped,6
+2026,22,Qatar Grand Prix,albon,williams,17,17,17,Lapped,0
+2026,22,Qatar Grand Prix,perez,cadillac,22,20,18,Lapped,2
+2026,22,Qatar Grand Prix,bottas,cadillac,21,21,19,Lapped,2
+2026,22,Qatar Grand Prix,alonso,aston_martin,19,19,20,Retired,-1
+2026,22,Qatar Grand Prix,stroll,aston_martin,20,18,21,Retired,-3
+2026,22,Qatar Grand Prix,arvid_lindblad,rb,8,9,22,Retired,-13
