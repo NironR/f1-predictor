@@ -2761,3 +2761,25 @@ season,round,race,driver,team,grid,pred_rank,position,status,beat_prediction_by
 2026,22,Qatar Grand Prix,alonso,aston_martin,19,19,20,Retired,-1
 2026,22,Qatar Grand Prix,stroll,aston_martin,20,18,21,Retired,-3
 2026,22,Qatar Grand Prix,arvid_lindblad,rb,8,9,22,Retired,-13
+2026,23,Abu Dhabi Grand Prix,max_verstappen,red_bull,4,3,1,Finished,2
+2026,23,Abu Dhabi Grand Prix,piastri,mclaren,5,5,2,Finished,3
+2026,23,Abu Dhabi Grand Prix,antonelli,mercedes,2,2,3,Finished,-1
+2026,23,Abu Dhabi Grand Prix,russell,mercedes,3,4,4,Finished,0
+2026,23,Abu Dhabi Grand Prix,norris,mclaren,7,7,5,Finished,2
+2026,23,Abu Dhabi Grand Prix,hamilton,ferrari,6,6,6,Finished,0
+2026,23,Abu Dhabi Grand Prix,leclerc,ferrari,8,8,7,Finished,1
+2026,23,Abu Dhabi Grand Prix,hadjar,red_bull,1,1,8,Finished,-7
+2026,23,Abu Dhabi Grand Prix,gasly,alpine,11,12,9,Finished,3
+2026,23,Abu Dhabi Grand Prix,bearman,haas,14,17,10,Finished,7
+2026,23,Abu Dhabi Grand Prix,colapinto,alpine,13,13,11,Finished,2
+2026,23,Abu Dhabi Grand Prix,hulkenberg,audi,12,11,12,Finished,-1
+2026,23,Abu Dhabi Grand Prix,lawson,rb,10,10,13,Finished,-3
+2026,23,Abu Dhabi Grand Prix,sainz,williams,15,15,14,Lapped,1
+2026,23,Abu Dhabi Grand Prix,rafael_camara,haas,18,22,15,Lapped,7
+2026,23,Abu Dhabi Grand Prix,alonso,aston_martin,19,18,16,Lapped,2
+2026,23,Abu Dhabi Grand Prix,albon,williams,17,16,17,Lapped,-1
+2026,23,Abu Dhabi Grand Prix,stroll,aston_martin,20,19,18,Lapped,1
+2026,23,Abu Dhabi Grand Prix,perez,cadillac,22,20,19,Lapped,1
+2026,23,Abu Dhabi Grand Prix,bortoleto,audi,16,14,20,Retired,-6
+2026,23,Abu Dhabi Grand Prix,bottas,cadillac,21,21,21,Retired,0
+2026,23,Abu Dhabi Grand Prix,arvid_lindblad,rb,9,9,22,Retired,-13
